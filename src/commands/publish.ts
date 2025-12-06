@@ -176,6 +176,7 @@ export class PublishCommand extends LockableCommand {
     private buildTaskInfo(task: Task, userStory: UserStoryInfo, stackRank?: number): TaskInfo {
         return {
             id: task.id,
+            state: task.state,
             title: task.title,
             description: task.description,
             areaPath: userStory.areaPath,

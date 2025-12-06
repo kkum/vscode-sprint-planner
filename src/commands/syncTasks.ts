@@ -121,10 +121,11 @@ export class SyncTasksCommand extends LockableCommand {
         }
 
         const id = task.id ? ` [#${task.id}]` : '';
+        const state = task.state ? `[${task.state}] ` : '';
         const assignee = task.assignee ? ` @${task.assignee}` : '';
         const tags = task.tags?.length ? ` #${task.tags.join(' #')}` : '';
 
-        return `- ${task.title}${estimation}${assignee}${tags}${id}`;
+        return `- ${state}${task.title}${estimation}${assignee}${tags}${id}`;
     }
 
     private extractTaskId(url: string): number | null {

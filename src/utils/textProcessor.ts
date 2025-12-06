@@ -146,6 +146,13 @@ export class TextProcessor {
 
         taskTitle = taskTitle.replace(Constants.TaskPrefixRegex, '');
 
+        const matchState = taskTitle.match(Constants.TaskStateRegex);
+        if (matchState?.groups) {
+            const state = matchState.groups.state;
+            task.state = state;
+            taskTitle = taskTitle.replace(matchState[0], '');
+        }
+
         const matchId = taskTitle.match(Constants.TaskIdRegex);
         if (matchId?.groups) {
             const id = matchId.groups.id;

@@ -20,6 +20,7 @@ export const TeamMemberPrefix = '@';
 export const TeamMemberRegex = /\s@/;
 
 export const TaskPrefixRegex = /^\s*[-*]\s*/;
+export const TaskStateRegex = /\[(?<state>(New|Active|Done|Closed|Removed))\]/;
 export const TaskEstimationRegex = /\s*,\s*((?<estimation_m>\d+)m|(?<estimation>\d+(?:\.\d+)?)h?)/;
 export const TaskAssigneeRegex = /\s*,?\s*@(?<assignee>(\S+))/;
 export const TaskTagsRegex = /\s*#(?<tags>(\S+))/g;

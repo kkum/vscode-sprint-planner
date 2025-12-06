@@ -23,6 +23,7 @@ export class TaskInfoMapper {
 
         return <TaskInfo>{
             id: workItem.id,
+            state: workItem.fields['System.State'],
             activity: workItem.fields['Microsoft.VSTS.Common.Activity'],
             title: workItem.fields['System.Title'],
             estimation: originalEstimation === remainingWork ? remainingWork : undefined,
@@ -37,6 +38,7 @@ export class TaskMapper {
     public static fromTaskInfo(task: TaskInfo): Task {
         return <Task>{
             id: task.id,
+            state: task.state,
             title: task.title,
             activity: task.activity,
             description: task.description,

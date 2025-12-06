@@ -39,13 +39,14 @@
             "name": "comment.line"
         },
         "task": {
-            "match": "^(?<task>[-*] .*?)(?:, ?(?<estimation>\\d+(?:\\.\\d{1,2})?h?|\\d+m))?(?<assignee>\\s+@(\\S+))?(?<tags>\\s+(#\\S+(?:\\s+#\\S+)*))?(?:\\s*\\[(?<task_id>#\\d+)\\])?$",
+            "match": "^[-]\\s*(?<state>\\[(New|Active|Done|Closed|Removed)\\] )?\\s*(?<task>[^,]*)(?:(,|$))((\\s*(?<estimation>([\\d.]+h|\\d{2}m)))?(\\s*(?<assignee>@\\S+))?(\\s*(?<tags>(?:#\\S+\\s*)+))?)*(?:\\s*\\[(?<task_id>#\\d+)\\])?$",
             "captures": {
-                "1": { "name": "string.unquoted" },
-                "2": { "name": "constant.numeric" },
-                "3": { "name": "entity.name.function" },
-                "5": { "name": "entity.name.tag" },
-                "7": { "name": "comment.line" }
+                "1": { "name": "entity.name.tag" },
+                "2": { "name": "string.unquoted" },
+                "6": { "name": "constant.numeric" },
+                "8": { "name": "entity.name.function" },
+                "10": { "name": "entity.name.tag" },
+                "11": { "name": "constant.numeric" }
             }
         }
     }

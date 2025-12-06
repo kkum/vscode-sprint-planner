@@ -395,6 +395,7 @@ export interface UserStoryInfo {
 
 export interface TaskInfo {
     id?: number;
+    state?: string;
     title: string;
     description?: string[];
     areaPath: string;
